@@ -50,7 +50,7 @@ export const tools: HiveTool[] = [
     category: "APIs & Data",
   },
   {
-    name: "HAF Block Explorer",
+    name: "HAfBE",
     description: "HAF-based Hive block explorer",
     url: "https://hafbe-website.vercel.app",
     category: "APIs & Data",
