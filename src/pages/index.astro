@@ -1,17 +1,109 @@
 ---
+import { tools, categoryOrder } from "../data/tools";
+import "../styles/global.css";
 
+const toolsByCategory = categoryOrder.map((category) => ({
+  category,
+  items: tools.filter((tool) => tool.category === category),
+}));
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hive Tools — Developer Tools & Services for Hive Blockchain</title>
+    <meta
+      name="description"
+      content="Developer tools and services for the Hive blockchain"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta property="og:title" content="Hive Tools — Developer Tools & Services for Hive Blockchain" />
+    <meta
+      property="og:description"
+      content="Developer tools and services for the Hive blockchain"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hive-tools.pages.dev" />
+  </head>
+  <body class="bg-surface-base text-text-secondary min-h-dvh flex flex-col font-mono">
+    <main class="max-w-5xl mx-auto w-full px-6 flex-1">
+      <!-- Hero -->
+      <header class="pt-12 sm:pt-16 pb-8">
+        <h1 class="text-2xl sm:text-3xl font-bold text-text-primary">
+          Hive Tools<svg
+            class="inline-block ml-1.5 -translate-y-0.5"
+            width="8"
+            height="8"
+            viewBox="0 0 8 8"
+            aria-hidden="true"
+            ><circle cx="4" cy="4" r="4" fill="#e31337" /></svg
+          >
+        </h1>
+        <p class="text-base text-text-secondary mt-2">
+          Developer tools and services for the Hive blockchain.
+        </p>
+      </header>
+
+      <!-- Tools by category — inline list -->
+      {
+        toolsByCategory.map(({ category, items }, i) => (
+          <section>
+            <h2
+              class:list={[
+                "text-sm font-medium text-text-muted uppercase tracking-wider",
+                i === 0 ? "mt-0" : "mt-10",
+              ]}
+            >
+              {category}
+            </h2>
+            <div class="border-t border-border-default mt-2">
+              {items.map((tool) => (
+                <a
+                  href={tool.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-0 py-3 px-4 -mx-4 transition-[background-color] duration-100 ease-out hover:bg-surface-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-accent focus-visible:ring-offset-surface-base rounded-sm border-b border-border-default"
+                >
+                  <span class="text-text-primary font-medium sm:min-w-44 shrink-0">
+                    {tool.name}
+                  </span>
+                  <span class="text-sm text-text-secondary flex-1">
+                    {tool.description}
+                  </span>
+                  <svg
+                    class="hidden sm:block w-3.5 h-3.5 text-text-muted shrink-0 ml-4"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 3.5h6.5V10" />
+                    <path d="M12.5 3.5 3.5 12.5" />
+                  </svg>
+                </a>
+              ))}
+            </div>
+          </section>
+        ))
+      }
+    </main>
+
+    <footer
+      class="max-w-5xl mx-auto w-full px-6 py-8 mt-12 text-sm text-text-muted"
+    >
+      <a
+        href="https://hive.io"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-text-primary transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-accent focus-visible:ring-offset-surface-base rounded-sm"
+      >
+        hive.io
+      </a>
+    </footer>
+  </body>
 </html>
